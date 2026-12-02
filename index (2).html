@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD. Abu Obidullah Zahin | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --item-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --primary: #38bdf8;
+            --item-bg: #0f172a;
+            --border-color: #334155;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(30, 58, 138, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+            color: white;
+            padding: 70px 20px 90px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-size: 1rem;
+            color: #e0f2fe;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: -45px auto 50px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .card-header i {
+            font-size: 1.4rem;
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .card-header h2 {
+            color: var(--text-main);
+            font-size: 1.4rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .about-text strong {
+            color: var(--primary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: var(--item-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-item .label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .info-item .value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            font-weight: 600;
+            display: block;
+        }
+
+        .info-item .sub-value {
+            display: block;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-size: 0.88rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+            nav .nav-links a { display: none; }
+            header h1 { font-size: 1.7rem; }
+            .profile-img { width: 145px; height: 145px; }
+            .card { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Zahin.</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#family">Family</a>
+            <button class="theme-btn" id="themeToggle" title="Switch Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header>
+        <img src="zahin.jpg" alt="MD. Abu Obidullah Zahin" class="profile-img">
+        <h1>MD. Abu Obidullah Zahin</h1>
+        <div class="badge">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Student</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="card" id="about">
+            <div class="card-header">
+                <i class="fas fa-user"></i>
+                <h2>About Me</h2>
+            </div>
+            <p class="about-text">
+                Hello! I am <strong>Abu Obidullah Zahin</strong>, a dedicated student currently studying at 
+                <strong>Rajshahi Cantonment Public School and College</strong>. Originally from 
+                <strong>Dayarampur, Natore</strong>, I am passionate about acquiring knowledge, exploring new ideas, 
+                and building a strong foundation for my future.
+            </p>
+        </section>
+
+        <section class="card" id="education">
+            <div class="card-header">
+                <i class="fas fa-university"></i>
+                <h2>Education & Hometown</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-school"></i> Institution</span>
+                    <span class="value">Rajshahi Cantonment Public School and College</span>
+                    <span class="sub-value">Rajshahi, Bangladesh</span>
+                </div>
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> Hometown</span>
+                    <span class="value">Dayarampur, Natore</span>
+                    <span class="sub-value">Rajshahi Division, Bangladesh</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="family">
+            <div class="card-header">
+                <i class="fas fa-users"></i>
+                <h2>Family Background</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-user-tie"></i> Father</span>
+                    <span class="value">Md. Alamgir Kabir</span>
+                    <span class="sub-value">Assistant Professor, Bagatipara Mohila Degree College</span>
+                </div>
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-chalkboard-teacher"></i> Mother</span>
+                    <span class="value">MST Khaleda Pervin</span>
+                    <span class="sub-value">Lecturer, Bagatipara Mohila Degree College</span>
+                </div>
+                <div class="info-item">
+                    <span class="label"><i class="fas fa-user-friends"></i> Siblings</span>
+                    <span class="value">One Brother & One Sister</span>
+                    <span class="sub-value">Happy Family</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span>MD. Abu Obidullah Zahin</span>. Designed with passion.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        });
+    </script>
+
+</body>
+</html>
